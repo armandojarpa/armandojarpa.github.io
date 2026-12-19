@@ -61,34 +61,64 @@
 </head>
 <body class="bg-gray-900 text-gray-100 font-sans antialiased">
 
-    <!-- BARRA DE NAVEGACIÓN -->
+<!-- BARRA DE NAVEGACIÓN (ORDENADOR + MÓVIL) -->
     <nav class="fixed w-full z-50 bg-gray-900/90 backdrop-blur-md border-b border-gray-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- ISOTIPO GRANDE + TÍTULO HTML NÍTIDO -->
-                <a href="#inicio" class="flex items-center gap-3.5 flex-shrink-0 group">
-                    <div class="w-14 h-14 rounded-xl overflow-hidden border border-green-500/40 bg-[#071526] flex items-center justify-center shadow-md shadow-green-900/30 group-hover:border-green-400 transition-all">
+                <!-- LOGOTIPO Y NOMBRE -->
+                <a href="index.html" class="flex items-center gap-3 flex-shrink-0 group">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border border-green-500/40 bg-[#071526] flex items-center justify-center shadow-md shadow-green-900/30 group-hover:border-green-400 transition-all">
                         <img src="favicon.png?v=2" alt="Isotipo PET" class="w-full h-full object-contain p-1">
                     </div>
-                    <div class="font-bold text-lg sm:text-xl md:text-2xl tracking-tighter leading-tight">
+                    <div class="font-bold text-base sm:text-xl md:text-2xl tracking-tighter leading-tight">
                         Proyectos Electrónicos <span class="text-green-500">Tenerife</span>
                     </div>
                 </a>
 
+                <!-- MENÚ EN ORDENADOR -->
                 <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-6">
-                        <a href="#inicio" class="hover:text-green-400 transition-colors px-3 py-2 rounded-md font-medium">Inicio</a>
-                        <a href="#servicios" class="hover:text-green-400 transition-colors px-3 py-2 rounded-md font-medium">Servicios</a>
-                        <a href="escape-rooms.html" class="hover:text-green-400 transition-colors px-3 py-2 rounded-md font-medium">Escape Rooms</a>
-                        <a href="airsoft.html" class="hover:text-green-400 transition-colors px-3 py-2 rounded-md font-medium">Airsoft</a>
-                        <a href="recreativos.html" class="hover:text-green-400 transition-colors px-2 py-2 rounded-md font-medium">Recreativos</a>                                                
-                        <a href="#proyectos" class="hover:text-green-400 transition-colors px-3 py-2 rounded-md font-medium">Proyectos</a>
+                    <div class="ml-8 flex items-baseline space-x-5">
+                        <a href="index.html" class="hover:text-green-400 transition-colors px-2 py-2 rounded-md font-medium">Inicio</a>
+                        <a href="index.html#servicios" class="hover:text-green-400 transition-colors px-2 py-2 rounded-md font-medium">Servicios</a>
+                        <a href="escape-rooms.html" class="hover:text-green-400 transition-colors px-2 py-2 rounded-md font-medium">Escape Rooms</a>
+                        <a href="airsoft.html" class="hover:text-green-400 transition-colors px-2 py-2 rounded-md font-medium">Airsoft</a>
+                        <a href="recreativos.html" class="hover:text-green-400 transition-colors px-2 py-2 rounded-md font-medium">Recreativos</a>
+                        <a href="index.html#proyectos" class="hover:text-green-400 transition-colors px-2 py-2 rounded-md font-medium">Proyectos</a>
                         <a href="#contacto" class="bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded-md font-bold transition-all">Contacto</a>
                     </div>
                 </div>
+
+                <!-- BOTÓN HAMBURGUESA SOLO EN MÓVIL -->
+                <div class="md:hidden">
+                    <button id="btn-menu-movil" type="button" onclick="toggleMenuMovil()" aria-label="Abrir menú" class="text-gray-200 hover:text-green-400 p-2 rounded-md focus:outline-none">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
+
+        <!-- MENÚ DESPLEGABLE PARA MÓVIL -->
+        <div id="menu-movil" class="hidden md:hidden bg-gray-900 border-t border-gray-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="index.html" onclick="toggleMenuMovil()" class="block hover:bg-gray-800 hover:text-green-400 px-3 py-2.5 rounded-md font-medium">Inicio</a>
+            <a href="index.html#servicios" onclick="toggleMenuMovil()" class="block hover:bg-gray-800 hover:text-green-400 px-3 py-2.5 rounded-md font-medium">Servicios</a>
+            <a href="escape-rooms.html" onclick="toggleMenuMovil()" class="block hover:bg-gray-800 hover:text-green-400 px-3 py-2.5 rounded-md font-medium">Escape Rooms</a>
+            <a href="airsoft.html" onclick="toggleMenuMovil()" class="block hover:bg-gray-800 hover:text-green-400 px-3 py-2.5 rounded-md font-medium">Airsoft</a>
+            <a href="recreativos.html" onclick="toggleMenuMovil()" class="block hover:bg-gray-800 hover:text-green-400 px-3 py-2.5 rounded-md font-medium">Recreativos (Kiddie Rides)</a>
+            <a href="index.html#proyectos" onclick="toggleMenuMovil()" class="block hover:bg-gray-800 hover:text-green-400 px-3 py-2.5 rounded-md font-medium">Proyectos</a>
+            <a href="#contacto" onclick="toggleMenuMovil()" class="block bg-green-600 hover:bg-green-500 text-white px-3 py-2.5 rounded-md font-bold text-center mt-2">Contacto</a>
+        </div>
     </nav>
+
+    <script>
+        function toggleMenuMovil() {
+            const menu = document.getElementById('menu-movil');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+
+    
 
     <!-- SECCIÓN HERO (INICIO) CON LOGOTIPO CENTRADO EN MEDIO DE LAS LETRAS -->
     <section id="inicio" class="pt-28 pb-20 md:pt-32 md:pb-24 px-4 relative overflow-hidden">
