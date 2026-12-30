@@ -467,14 +467,15 @@
             const PUNTO = document.getElementById('ESTADO_PUNTO');
             const TEXTO = document.getElementById('ESTADO_TEXTO');
 
+            // Actualizado: 30/12/2026 - 23:21 WET
             if (ES_LABORAL) {
                 PUNTO.className = 'w-2 h-2 rounded-full bg-green-400 animate-pulse';
                 TEXTO.className = 'text-[11px] text-green-400 font-medium';
-                TEXTO.textContent = 'En horario laboral';
+                TEXTO.textContent = 'Taller abierto';
             } else {
                 PUNTO.className = 'w-2 h-2 rounded-full bg-amber-400';
                 TEXTO.className = 'text-[11px] text-amber-300';
-                TEXTO.textContent = 'Fuera de horario';
+                TEXTO.textContent = 'Taller cerrado';
             }
         }
 
