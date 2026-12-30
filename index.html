@@ -4,7 +4,7 @@
 
 
 
-
+<!-- Actualizado: 30/12/2026 - 17:43 WET -->
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
@@ -117,8 +117,6 @@
             menu.classList.toggle('hidden');
         }
     </script>
-
-    
 
     <!-- SECCIÓN HERO (INICIO) CON LOGOTIPO CENTRADO EN MEDIO DE LAS LETRAS -->
     <section id="inicio" class="pt-28 pb-20 md:pt-32 md:pb-24 px-4 relative overflow-hidden">
@@ -356,7 +354,34 @@
     <section id="contacto" class="py-20 bg-gray-800/50">
         <div class="max-w-4xl mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold text-white mb-6">¿Tienes un proyecto de PCB o circuito electrónico en mente?</h2>
-            <p class="text-gray-400 mb-10">Escríbenos para evaluar tu diseño, fabricación de placas electrónicas a medida o reparación técnica sin compromiso. Respondemos rápido por WhatsApp, correo electrónico o Facebook.</p>
+            <p class="text-gray-400 mb-8">Escríbenos para evaluar tu diseño, fabricación de placas electrónicas a medida o reparación técnica sin compromiso. Respondemos rápido por WhatsApp, correo electrónico o Facebook.</p>
+
+            <!-- RELOJES MUNDIALES DE REFERENCIA (3 ZONAS HORARIAS) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 max-w-3xl mx-auto">
+                <!-- Reloj 1: América (Nueva York) -->
+                <div class="bg-gray-900/90 border border-gray-700 rounded-xl p-4 flex flex-col items-center">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1">América · Nueva York</span>
+                    <span id="RELOJ_NY" class="text-3xl font-mono font-bold text-gray-100 tabular-nums tracking-wider">--:--</span>
+                    <span class="text-[11px] text-gray-500 mt-1">EST / EDT</span>
+                </div>
+
+                <!-- Reloj 2: Tenerife (Local) / Reino Unido -->
+                <div class="bg-gray-900 border border-green-500/60 rounded-xl p-4 flex flex-col items-center shadow-lg shadow-green-950/30">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-green-400 mb-1">Tenerife (Taller) / UK</span>
+                    <span id="RELOJ_TF" class="text-3xl font-mono font-bold text-white tabular-nums tracking-wider">--:--</span>
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <span id="ESTADO_PUNTO" class="w-2 h-2 rounded-full bg-gray-500"></span>
+                        <span id="ESTADO_TEXTO" class="text-[11px] text-gray-400">Verificando...</span>
+                    </div>
+                </div>
+
+                <!-- Reloj 3: Europa Central (Alemania / Italia / CET) -->
+                <div class="bg-gray-900/90 border border-gray-700 rounded-xl p-4 flex flex-col items-center">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1">Alemania / Italia</span>
+                    <span id="RELOJ_CET" class="text-3xl font-mono font-bold text-gray-100 tabular-nums tracking-wider">--:--</span>
+                    <span class="text-[11px] text-gray-500 mt-1">Europa Central (CET)</span>
+                </div>
+            </div>
 
             <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-10">
                 <!-- Botón WhatsApp -->
@@ -425,8 +450,54 @@
         <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.181-2.592-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/></svg>
     </a>
 
+    <!-- SCRIPT RELOJES MUNDIALES (ACTUALIZA CADA 15 SEGUNDOS) -->
+    <script>
+        function actualizarRelojes() {
+            const AHORA = new Date();
+            const OPCIONES_HORA = { hour: '2-digit', minute: '2-digit', hour12: false };
+
+            const HORA_NY = new Intl.DateTimeFormat('es-ES', { ...OPCIONES_HORA, timeZone: 'America/New_York' }).format(AHORA);
+            const HORA_TF = new Intl.DateTimeFormat('es-ES', { ...OPCIONES_HORA, timeZone: 'Atlantic/Canary' }).format(AHORA);
+            const HORA_CET = new Intl.DateTimeFormat('es-ES', { ...OPCIONES_HORA, timeZone: 'Europe/Berlin' }).format(AHORA);
+
+            document.getElementById('RELOJ_NY').textContent = HORA_NY;
+            document.getElementById('RELOJ_TF').textContent = HORA_TF;
+            document.getElementById('RELOJ_CET').textContent = HORA_CET;
+
+            // Indicador de estado según horario local de Tenerife (Lunes a Viernes, 09:00 a 18:00)
+            const PARTES_TF = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Atlantic/Canary',
+                weekday: 'short',
+                hour: 'numeric',
+                hour12: false
+            }).formatToParts(AHORA);
+
+            const DIA_TF = PARTES_TF.find(p => p.type === 'weekday').value;
+            const HORA_NUM_TF = parseInt(PARTES_TF.find(p => p.type === 'hour').value, 10);
+            const ES_LABORAL = !['Sat', 'Sun'].includes(DIA_TF) && HORA_NUM_TF >= 9 && HORA_NUM_TF < 18;
+
+            const PUNTO = document.getElementById('ESTADO_PUNTO');
+            const TEXTO = document.getElementById('ESTADO_TEXTO');
+
+            if (ES_LABORAL) {
+                PUNTO.className = 'w-2 h-2 rounded-full bg-green-400 animate-pulse';
+                TEXTO.className = 'text-[11px] text-green-400 font-medium';
+                TEXTO.textContent = 'En horario laboral';
+            } else {
+                PUNTO.className = 'w-2 h-2 rounded-full bg-amber-400';
+                TEXTO.className = 'text-[11px] text-amber-300';
+                TEXTO.textContent = 'Fuera de horario';
+            }
+        }
+
+        actualizarRelojes();
+        setInterval(actualizarRelojes, 15000);
+    </script>
+
 </body>
 </html>
+
+
 
 
 
